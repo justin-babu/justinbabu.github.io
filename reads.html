@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reads | Justin Babu</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .reads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .read-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 2 / 3;
+            /* Standard book proportion */
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .read-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 8%;
+            /* Provides breathing room around the cover */
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .read-card:hover img {
+            transform: scale(1.05);
+            /* Slight zoom on cover */
+        }
+
+        .read-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            /* Deep dark fade for readability */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            padding: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .read-card:hover .read-overlay {
+            opacity: 1;
+        }
+
+        .read-title {
+            color: #fff;
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            transform: translateY(15px);
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .read-author {
+            color: var(--accent);
+            font-size: 1rem;
+            font-style: italic;
+            transform: translateY(15px);
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transition-delay: 0.05s;
+            /* Staggered drop-in effect */
+        }
+
+        .read-card:hover .read-title,
+        .read-card:hover .read-author {
+            transform: translateY(0);
+        }
+
+        .premium-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: var(--bg-primary);
+            padding: 4px 10px;
+            font-size: 0.65rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 2px;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+    <nav id="navbar" class="scrolled">
+        <div class="container nav-content">
+            <div class="logo"><a href="index.html" style="color: inherit; text-decoration: none;">JUSTIN BABU</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Summary</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="listens.html">Listens</a></li>
+                <li><a href="reads.html" style="color: var(--accent);">Reads</a></li>
+                <li><a href="follows.html">Follows</a></li>
+                <li><a href="hobbies.html">Hobbies</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li class="social-icons">
+                    <a href="https://www.linkedin.com/in/justin-babu-econ" target="_blank"><i
+                            data-lucide="linkedin"></i></a>
+                    <a href="https://github.com/justin-babu" target="_blank"><i data-lucide="github"></i></a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="section" style="padding-top: var(--spacing-xl);">
+        <div class="container">
+            <h1 class="section-title">Reads</h1>
+            <p class="hero-description" style="max-width: 600px;">A curated library of literature that has fundamentally
+                shaped my perspectives on strategy, psychology, and performance.</p>
+
+            <div class="reads-grid">
+                <!-- The Bible -->
+                <a href="https://www.biblegateway.com/" class="read-card" target="_blank">
+                    <div class="premium-badge">Foundation</div>
+                    <img src="assets/img/bible_cover.png" alt="The Holy Bible">
+                    <div class="read-overlay">
+                        <span class="read-title">The Holy Bible</span>
+                        <span class="read-author">Primary Foundation</span>
+                    </div>
+                </a>
+
+                <!-- Never Split the Difference -->
+                <div class="read-card">
+                    <img src="assets/img/never_split_difference_cover.png" alt="Never Split the Difference">
+                    <div class="read-overlay">
+                        <span class="read-title">Never Split the Difference</span>
+                        <span class="read-author">Chris Voss</span>
+                    </div>
+                </div>
+
+                <!-- 12 Rules for Life -->
+                <div class="read-card">
+                    <img src="assets/img/12_rules_life_cover.png" alt="12 Rules for Life">
+                    <div class="read-overlay">
+                        <span class="read-title">12 Rules for Life</span>
+                        <span class="read-author">Jordan B. Peterson</span>
+                    </div>
+                </div>
+
+                <!-- Atomic Habits -->
+                <div class="read-card">
+                    <img src="assets/img/atomic_habits_cover.png" alt="Atomic Habits">
+                    <div class="read-overlay">
+                        <span class="read-title">Atomic Habits</span>
+                        <span class="read-author">James Clear</span>
+                    </div>
+                </div>
+
+                <!-- 4 Hour Workweek -->
+                <div class="read-card">
+                    <img src="assets/img/4_hour_workweek_cover.png" alt="The 4-Hour Workweek">
+                    <div class="read-overlay">
+                        <span class="read-title">The 4-Hour Workweek</span>
+                        <span class="read-author">Timothy Ferriss</span>
+                    </div>
+                </div>
+
+                <!-- Can't Hurt Me -->
+                <div class="read-card">
+                    <img src="assets/img/cant_hurt_me_cover.png" alt="Can't Hurt Me">
+                    <div class="read-overlay">
+                        <span class="read-title">Can't Hurt Me</span>
+                        <span class="read-author">David Goggins</span>
+                    </div>
+                </div>
+
+                <!-- Boundless -->
+                <div class="read-card">
+                    <img src="assets/img/boundless_cover.png" alt="Boundless">
+                    <div class="read-overlay">
+                        <span class="read-title">Boundless</span>
+                        <span class="read-author">Ben Greenfield</span>
+                    </div>
+                </div>
+
+                <!-- The Monk Who Sold His Ferrari -->
+                <div class="read-card">
+                    <img src="assets/img/monk_ferrari_cover.png" alt="The Monk Who Sold His Ferrari">
+                    <div class="read-overlay">
+                        <span class="read-title">The Monk Who Sold His Ferrari</span>
+                        <span class="read-author">Robin Sharma</span>
+                    </div>
+                </div>
+
+                <!-- Predictably Irrational -->
+                <div class="read-card">
+                    <img src="assets/img/predictably_irrational_cover.png" alt="Predictably Irrational">
+                    <div class="read-overlay">
+                        <span class="read-title">Predictably Irrational</span>
+                        <span class="read-author">Dan Ariely</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

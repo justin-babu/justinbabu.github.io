@@ -1,0 +1,527 @@
+/* 
+  Modern Portfolio Design System
+  Theme: Econometrics & Learning Coach
+  Inspiration: James Le + Cassie Kozyrkov
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+:root {
+    --bg-primary: #121212;
+    --bg-secondary: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --accent: #d4af37;
+    --accent-glow: rgba(212, 175, 55, 0.2);
+    --surface: rgba(255, 255, 255, 0.05);
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.1);
+
+    --font-sans: 'Inter', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 8rem;
+
+    --transition: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Layout --- */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.section {
+    padding: var(--spacing-xl) 0;
+}
+
+/* --- Typography --- */
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    margin-bottom: var(--spacing-md);
+}
+
+.section-title {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: var(--accent);
+}
+
+/* --- Navigation --- */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: var(--spacing-md) 0;
+    transition: all 0.4s var(--transition);
+    border-bottom: 1px solid transparent;
+}
+
+nav.scrolled {
+    background: rgba(18, 18, 18, 0.8);
+    backdrop-filter: blur(20px);
+    border-color: var(--border);
+    padding: var(--spacing-sm) 0;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--spacing-md);
+    list-style: none;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    nav {
+        padding: 0.5rem 0;
+        background: rgba(18, 18, 18, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-content {
+        flex-direction: column;
+        align-items: center;
+        padding: 0;
+    }
+
+    .logo {
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+    }
+
+    .nav-links {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        justify-content: flex-start;
+        padding: 0.5rem var(--spacing-md);
+        gap: 1.5rem;
+        scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-links li {
+        flex-shrink: 0;
+    }
+
+    .nav-links a {
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    .social-icons {
+        display: none;
+    }
+}
+
+.social-icons {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-left: var(--spacing-sm);
+    border-left: 1px solid var(--border);
+    padding-left: var(--spacing-sm);
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    color: var(--text-secondary);
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--accent);
+}
+
+.social-icons svg {
+    width: 20px;
+    height: 20px;
+}
+
+.nav-links a {
+    color: #c4c4c4;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-shadow: 0px 1px 4px rgba(0, 0, 0, 0.6);
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--text-primary);
+}
+
+/* --- Hero Section --- */
+
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background-color: var(--bg-primary);
+    background-image: linear-gradient(to right, var(--bg-primary) 35%, rgba(10, 10, 10, 0.6) 60%, rgba(10, 10, 10, 0) 100%), url('../assets/img/waterfall-bg.jpg');
+    background-position: right bottom;
+    background-size: auto 100%;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.hero-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 500px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.hero-description {
+    max-width: 600px;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+@media (max-width: 768px) {
+    .hero {
+        background-attachment: scroll;
+        background-image: linear-gradient(rgba(18, 18, 18, 0.7), rgba(18, 18, 18, 0.8)), url('../assets/img/waterfall-bg.jpg');
+        background-position: 30% center !important;
+        background-size: cover !important;
+        text-align: center;
+        padding-top: 140px;
+        min-height: 100vh;
+        height: auto;
+        padding-bottom: var(--spacing-lg);
+    }
+
+    .hero-container {
+        justify-content: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .hero-description {
+        font-size: 1rem;
+        margin: 0 auto var(--spacing-md) auto;
+        line-height: 1.5;
+    }
+
+    .hero-btns {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        align-items: center;
+        margin-top: 1.5rem;
+    }
+
+    .hero-btns .btn {
+        width: 100%;
+        max-width: 280px;
+        margin: 0 !important;
+        padding: 0.8rem 1.5rem;
+    }
+}
+
+/* --- Components --- */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--spacing-md);
+}
+
+@media (max-width: 768px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+
+    .section {
+        padding: var(--spacing-lg) 0;
+    }
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: var(--spacing-md);
+    border-radius: 12px;
+    transition: all 0.4s var(--transition);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+    background: var(--glass);
+}
+
+.card-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: var(--spacing-sm);
+    display: block;
+}
+
+/* --- Animations --- */
+
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s var(--transition);
+}
+
+[data-reveal].revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Buttons --- */
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--accent);
+    color: #000;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 100px;
+    transition: all 0.3s;
+    border: 2px solid var(--accent);
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--accent);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border-color: var(--border);
+    margin-left: var(--spacing-sm);
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-primary);
+    color: #fff;
+}
+
+/* --- Print Stylings (Professional Resume Export) --- */
+@media print {
+    :root {
+        --bg-primary: #ffffff;
+        --text-primary: #000000;
+        --text-secondary: #444444;
+        --accent: #000000;
+        --border: #e0e0e0;
+    }
+
+    body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 11pt;
+    }
+
+    nav,
+    .hero-btns,
+    .social-icons,
+    button,
+    .nav-indicator,
+    .resume-nav,
+    footer,
+    #contact,
+    .no-print,
+    .section-title::after {
+        display: none !important;
+    }
+
+    .container,
+    .section {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .section {
+        padding-top: 0 !important;
+    }
+
+    .resume-layout {
+        display: block !important;
+    }
+
+    .resume-sidebar {
+        position: relative !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-height: none !important;
+        padding: 0 !important;
+        margin-bottom: 2rem !important;
+        border-bottom: 2px solid #000;
+        padding-bottom: 1rem !important;
+    }
+
+    .resume-sidebar h1 {
+        font-size: 2.5rem !important;
+        margin-top: 0;
+    }
+
+    .resume-sidebar h2 {
+        font-size: 1.2rem !important;
+        font-weight: 600 !important;
+        color: #000 !important;
+    }
+
+    .resume-sidebar p {
+        max-width: none !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .resume-content {
+        padding: 0 !important;
+    }
+
+    .resume-item {
+        break-inside: avoid;
+        margin-bottom: 1.5rem !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: none !important;
+    }
+
+    .resume-date {
+        font-weight: 700 !important;
+        text-transform: uppercase;
+        font-size: 9pt !important;
+        margin-bottom: 0.2rem !important;
+    }
+
+    .resume-body h4 {
+        font-size: 1.1rem !important;
+        color: #000 !important;
+    }
+
+    .resume-org {
+        font-weight: 600 !important;
+        color: #444 !important;
+    }
+
+    .tech-tags li,
+    .skills-card {
+        border: 1px solid #ccc !important;
+        color: #000 !important;
+        background: transparent !important;
+    }
+
+    a {
+        text-decoration: none !important;
+        color: #000 !important;
+    }
+
+    /* Print Header for Contact Info */
+    .print-only {
+        display: block !important;
+        margin-bottom: 1rem;
+        font-size: 10pt;
+    }
+
+    .print-contact {
+        display: flex;
+        gap: 1.5rem;
+        color: #444;
+    }
+}
+
+@media screen {
+    .print-only {
+        display: none;
+    }
+}

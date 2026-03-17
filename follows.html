@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Follows | Justin Babu</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .follows-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .follow-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            /* Square format */
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .follow-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            /* Keeps faces in frame */
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .follow-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .follow-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            padding: var(--spacing-md);
+        }
+
+        .follow-card:hover .follow-overlay {
+            opacity: 1;
+        }
+
+        .follow-name {
+            color: #fff;
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            text-align: center;
+            letter-spacing: 0.05em;
+            transform: translateY(10px);
+            transition: transform 0.3s ease-out;
+        }
+
+        .follow-card:hover .follow-name {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <nav id="navbar" class="scrolled">
+        <div class="container nav-content">
+            <div class="logo"><a href="index.html" style="color: inherit; text-decoration: none;">JUSTIN BABU</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Summary</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="listens.html">Listens</a></li>
+                <li><a href="reads.html">Reads</a></li>
+                <li><a href="follows.html" style="color: var(--accent);">Follows</a></li>
+                <li><a href="hobbies.html">Hobbies</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li class="social-icons">
+                    <a href="https://www.linkedin.com/in/justin-babu-econ" target="_blank"><i
+                            data-lucide="linkedin"></i></a>
+                    <a href="https://github.com/justin-babu" target="_blank"><i data-lucide="github"></i></a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="section" style="padding-top: var(--spacing-xl);">
+        <div class="container">
+            <h1 class="section-title">Follows</h1>
+            <p class="hero-description" style="max-width: 600px;">People whose actions, mastery, and lives continually
+                inspire my own path.</p>
+
+            <div class="follows-grid">
+                <!-- Jesus (First) -->
+                <div class="follow-card">
+                    <img src="assets/img/follows/jesus.jpg" alt="Jesus">
+                    <div class="follow-overlay">
+                        <span class="follow-name">Jesus Christ</span>
+                    </div>
+                </div>
+
+                <!-- Jordan Peterson -->
+                <div class="follow-card">
+                    <img src="assets/img/follows/peterson.jpg" alt="Jordan Peterson">
+                    <div class="follow-overlay">
+                        <span class="follow-name">Jordan Peterson</span>
+                    </div>
+                </div>
+
+                <!-- Khabib Nurmagomedov -->
+                <div class="follow-card">
+                    <img src="assets/img/follows/khabib.jpg" alt="Khabib Nurmagomedov">
+                    <div class="follow-overlay">
+                        <span class="follow-name">Khabib Nurmagomedov</span>
+                    </div>
+                </div>
+
+                <!-- Cristiano Ronaldo -->
+                <div class="follow-card">
+                    <img src="assets/img/follows/ronaldo.jpg" alt="Cristiano Ronaldo">
+                    <div class="follow-overlay">
+                        <span class="follow-name">Cristiano Ronaldo</span>
+                    </div>
+                </div>
+
+                <!-- Justin Flores (JfloJudo) -->
+                <div class="follow-card">
+                    <img src="assets/img/follows/jflo.webp" alt="Justin Flores">
+                    <div class="follow-overlay">
+                        <span class="follow-name">Justin Flores <br><span
+                                style="font-size: 0.9rem; color: var(--accent);">JfloJudo</span></span>
+                    </div>
+                </div>
+
+                <!-- Mohanlal -->
+                <div class="follow-card">
+                    <img src="assets/img/follows/mohanlal.jpg" alt="Mohanlal">
+                    <div class="follow-overlay">
+                        <span class="follow-name">Mohanlal</span>
+                    </div>
+                </div>
+
+                <!-- Mammootty -->
+                <div class="follow-card">
+                    <img src="assets/img/follows/mammootty.jpg" alt="Mammootty">
+                    <div class="follow-overlay">
+                        <span class="follow-name">Mammootty</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

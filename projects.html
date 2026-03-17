@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Justin Babu</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <nav id="navbar" class="scrolled">
+        <div class="container nav-content">
+            <div class="logo"><a href="index.html" style="color: inherit; text-decoration: none;">JUSTIN BABU</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Summary</a></li>
+                <li><a href="projects.html" class="active" style="color: var(--accent);">Projects</a></li>
+                <li><a href="listens.html">Listens</a></li>
+                <li><a href="reads.html">Reads</a></li>
+                <li><a href="follows.html">Follows</a></li>
+                <li><a href="hobbies.html">Hobbies</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li class="social-icons">
+                    <a href="https://www.linkedin.com/in/justin-babu-econ" target="_blank"><i
+                            data-lucide="linkedin"></i></a>
+                    <a href="https://github.com/justin-babu" target="_blank"><i data-lucide="github"></i></a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="section" style="padding-top: var(--spacing-xl);">
+        <div class="container">
+            <h1 class="section-title">Key Projects</h1>
+
+            <div class="card" style="margin-bottom: var(--spacing-lg);">
+                <span class="card-tag">Econometrician- Goods and Services Tax Network</span>
+                <h3>Causal Impact of GST Rate Rationalisation | GSTN</h3>
+                <p class="hero-description" style="font-size: 1rem; margin-top: 1rem;">
+                    Estimated the consumption impact of the 22-Sep-2025 GST rate reform.
+                </p>
+                <ul style="color: var(--text-secondary); margin-left: 1.5rem; margin-top: 0.5rem; font-size: 0.95rem;">
+                    <li>Built HSN-level Difference-in-Differences (DiD) comparing Sep-2025 vs Sep-2024.</li>
+                    <li>Isolated reform-driven demand changes from seasonal trends.</li>
+                    <li>Decomposed impacts HSN-wise and value-weighted to identify sectoral drivers.</li>
+                </ul>
+            </div>
+
+            <div class="card" style="margin-bottom: var(--spacing-lg);">
+                <span class="card-tag">Econometrician- Goods and Services Tax Network</span>
+                <h3>Identifying Production Inputs from GST Data | GSTN</h3>
+                <p class="hero-description" style="font-size: 1rem; margin-top: 1rem;">
+                    Mapped production relationships between goods using GST transaction data.
+                </p>
+                <ul style="color: var(--text-secondary); margin-left: 1.5rem; margin-top: 0.5rem; font-size: 0.95rem;">
+                    <li>Identified core inputs for each HSN using GSTR-1 Table 12 and e-invoice data.</li>
+                    <li>Applied input share thresholds (≥2–3% core inputs, ≥0.01% minority inputs).</li>
+                    <li>Used dominance filters (70–90%) to remove reseller transactions.</li>
+                </ul>
+            </div>
+
+            <div class="card" style="margin-bottom: var(--spacing-lg);">
+                <span class="card-tag">Econometrician- Goods and Services Tax Network</span>
+                <h3>GST Input–Output Table & Tax Sensitivity Model | GSTN</h3>
+                <p class="hero-description" style="font-size: 1rem; margin-top: 1rem;">
+                    Constructed a product-level economic network of industries.
+                </p>
+                <ul style="color: var(--text-secondary); margin-left: 1.5rem; margin-top: 0.5rem; font-size: 0.95rem;">
+                    <li>Built an Input–Output table using GST B2B, B2C and export flows.</li>
+                    <li>Estimated domestic output, imports and value added with reporting corrections.</li>
+                    <li>Modeled GST rate sensitivity including price effects, cost pass-through and industry spillovers.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card" style="margin-bottom: var(--spacing-lg);">
+                <span class="card-tag">Internship Project</span>
+                <h3>Load Forecasting Methodology for CEA Rajasthan | KPMG</h3>
+                <p class="hero-description" style="font-size: 1rem; margin-top: 1rem;">
+                    Development of multi-horizon electricity load forecasting models.
+                </p>
+                <ul style="color: var(--text-secondary); margin-left: 1.5rem; margin-top: 0.5rem; font-size: 0.95rem;">
+                    <li>Implemented ARFIMA, SARIMA, Holt-Winters, and GAM models.</li>
+                    <li>Web scraped weather data using Selenium & BeautifulSoup for model training.</li>
+                    <li>Forecasted short and medium-term load requirements for the state of Rajasthan.</li>
+                </ul>
+            </div>
+
+            <div class="card" style="margin-bottom: var(--spacing-lg);">
+                <span class="card-tag">Financial Risk</span>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <h3>Value at Risk (VAR) and Expected Shortfall Analysis</h3>
+                    <a href="https://github.com/justin-babu/Value-at-Risk-VaR-and-Expected-Shortfall-ES-Analysis"
+                        target="_blank" style="color: var(--text-secondary);"><i data-lucide="github"></i></a>
+                </div>
+                <p class="hero-description" style="font-size: 1rem; margin-top: 1rem;">
+                    Implemented Historical, Parametric and Monte Carlo VAR methodologies for a multi-index Indian
+                    portfolio.
+                </p>
+                <ul style="color: var(--text-secondary); margin-left: 1.5rem; margin-top: 0.5rem; font-size: 0.95rem;">
+                    <li>Analyzed 13 years of market data to compare risk accuracy.</li>
+                    <li>Integrated Expected Shortfall (ES) and backtested using Kupiec test (98.97% Accuracy).</li>
+                    <li>Performed stress testing to assess portfolio resilience during simulated market downturns.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card" style="margin-bottom: var(--spacing-lg);">
+                <span class="card-tag">Fixed Income</span>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <h3>Interest Rate Risk Mitigation in Fixed Income Investments</h3>
+                    <a href="https://github.com/justin-babu/Interest-Rate-Risk-Mitigation-in-Fixed-Income-Investments"
+                        target="_blank" style="color: var(--text-secondary);"><i data-lucide="github"></i></a>
+                </div>
+                <p class="hero-description" style="font-size: 1rem; margin-top: 1rem;">
+                    Evaluating portfolio interest rate sensitivity using duration and convexity.
+                </p>
+                <ul style="color: var(--text-secondary); margin-left: 1.5rem; margin-top: 0.5rem; font-size: 0.95rem;">
+                    <li>Calculated Macaulay duration, modified duration, and convexity.</li>
+                    <li>Optimized portfolio for target duration of 8 years across multiple bond indices.</li>
+                    <li>Conducted sensitivity analysis via duration matching and immunization.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <span class="card-tag">Machine Learning</span>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <h3>Simulated Stock Trading using Neural Networks and Random Forest</h3>
+                    <a href="https://github.com/justin-babu/Research-paper-simulation" target="_blank"
+                        style="color: var(--text-secondary);"><i data-lucide="github"></i></a>
+                </div>
+                <p class="hero-description" style="font-size: 1rem; margin-top: 1rem;">
+                    Predicting stock closing prices using ANN and Random Forest for high-profile US companies.
+                </p>
+                <ul style="color: var(--text-secondary); margin-left: 1.5rem; margin-top: 0.5rem; font-size: 0.95rem;">
+                    <li>Achieved up to 97% accuracy with ANN in price prediction.</li>
+                    <li>Extended research to a trading simulation: +27% profit in backtesting.</li>
+                    <li>Analyzed performance using RMSE, MAPE, and MBE metrics.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

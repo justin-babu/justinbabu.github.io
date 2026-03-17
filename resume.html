@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume | Justin Babu</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .resume-layout {
+            display: flex;
+            gap: var(--spacing-xl);
+            align-items: flex-start;
+            position: relative;
+        }
+
+        /* 
+         * Left Sidebar: Navigation 
+         * Follows Brittany Chiang's layout style
+         */
+        .resume-sidebar {
+            flex: 0 0 35%;
+            /* Wider sidebar */
+            position: sticky;
+            top: 100px;
+            max-height: calc(100vh - 120px);
+            padding-right: var(--spacing-lg);
+        }
+
+        .resume-sidebar h1 {
+            font-size: 3rem;
+            font-family: var(--font-serif);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        .resume-sidebar h2 {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .resume-sidebar p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            max-width: 320px;
+        }
+
+        .resume-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .resume-nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        /* The expanding line */
+        .nav-indicator {
+            display: inline-block;
+            height: 1px;
+            width: 2rem;
+            background-color: var(--border);
+            margin-right: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .resume-nav a:hover .nav-indicator,
+        .resume-nav a.active .nav-indicator {
+            width: 4.5rem;
+            background-color: var(--accent);
+        }
+
+        .resume-nav a:hover,
+        .resume-nav a.active {
+            color: #fff;
+        }
+
+        /* 
+         * Right Content Area
+         */
+        .resume-content {
+            flex: 1;
+            padding-top: 2rem;
+        }
+
+        .resume-section {
+            margin-bottom: 6rem;
+        }
+
+        .resume-section h3 {
+            display: none;
+            /* Hidden on desktop since sidebar covers navigation, visible on mobile */
+        }
+
+        /* Group wrapper for hover effects */
+        .resume-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Subdues siblings when one is hovered */
+        .resume-list:hover .resume-item {
+            opacity: 0.5;
+        }
+
+        /* The container for each item */
+        .resume-item {
+            position: relative;
+            display: grid;
+            grid-template-columns: 25% 1fr;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        /* Restores opacity to the hovered item, adds subtle background block */
+        .resume-list .resume-item:hover {
+            opacity: 1 !important;
+            background: rgba(255, 255, 255, 0.03);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .resume-date {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 3px;
+        }
+
+        .resume-item h4 {
+            color: #fff;
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        /* Title turns accent color on hover */
+        .resume-item:hover h4 {
+            color: var(--accent);
+        }
+
+        .resume-org {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .resume-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Technology Pills */
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            list-style: none;
+            padding: 0;
+        }
+
+        .tech-tags li {
+            background: rgba(220, 165, 78, 0.1);
+            color: var(--accent);
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            /* Pill shape */
+            font-weight: 500;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .skills-card {
+            background: transparent;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .skills-card:hover {
+            background: rgba(255, 255, 255, 0.03);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .skills-card h4 {
+            color: #fff;
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 1024px) {
+            .resume-layout {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .resume-sidebar {
+                flex: none;
+                width: 100%;
+                position: relative;
+                top: 0;
+                padding-right: 0;
+            }
+
+            .resume-nav {
+                display: none;
+                /* Hide fancy nav on mobile */
+            }
+
+            .resume-sidebar h1 {
+                font-size: 2.5rem;
+            }
+
+            .resume-sidebar p {
+                margin-bottom: 2rem;
+                max-width: 100%;
+            }
+
+            .resume-section h3 {
+                display: block;
+                font-size: 1.5rem;
+                margin-bottom: 1.25rem;
+                color: var(--accent);
+                position: sticky;
+                top: 80px;
+                background: var(--bg-primary);
+                padding: 1rem 0;
+                z-index: 10;
+            }
+
+            .resume-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+                padding: 1rem 0;
+            }
+
+            .resume-item:hover {
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+
+            .resume-list:hover .resume-item {
+                opacity: 1;
+            }
+
+            .resume-content {
+                padding-top: 0;
+            }
+
+            .resume-date {
+                margin-top: 0;
+                margin-bottom: 0.25rem;
+            }
+        }
+
+        /* Ensure link wrapper doesn't act weird */
+        a.resume-item {
+            color: inherit;
+        }
+    </style>
+</head>
+
+<body>
+    <nav id="navbar" class="scrolled">
+        <div class="container nav-content">
+            <div class="logo"><a href="index.html" style="color: inherit; text-decoration: none;">JUSTIN BABU</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Summary</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="listens.html">Listens</a></li>
+                <li><a href="reads.html">Reads</a></li>
+                <li><a href="follows.html">Follows</a></li>
+                <li><a href="hobbies.html">Hobbies</a></li>
+                <li><a href="resume.html" style="color: var(--accent);">Resume</a></li>
+                <li class="social-icons">
+                    <a href="https://www.linkedin.com/in/justin-babu-econ" target="_blank"><i
+                            data-lucide="linkedin"></i></a>
+                    <a href="https://github.com/justin-babu" target="_blank"><i data-lucide="github"></i></a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="section" style="padding-top: var(--spacing-xl);">
+        <div class="container" style="max-width: 1100px;">
+
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+                <button onclick="window.print()" class="btn btn-secondary"
+                    style="padding: 0.5rem 1rem; font-size: 0.8rem; display: flex; align-items: center; gap: 8px;">
+                    <i data-lucide="download" style="width: 16px;"></i> PDF
+                </button>
+            </div>
+
+            <div class="resume-layout">
+                <!-- Left Sidebar: Title, About, and Navigation -->
+                <aside class="resume-sidebar">
+                    <h1>Justin Babu</h1>
+                    <div class="print-only">
+                        <div class="print-contact">
+                            <span>justinabcdef200@gmail.com</span>
+                            <span>linkedin.com/in/justin-babu-econ</span>
+                            <span>github.com/justin-babu</span>
+                        </div>
+                    </div>
+                    <h2>Applied Economist with Data Science Knowledge</h2>
+                    <p>Merging mathematical rigor with complex data to extract meaningful insights and forecasts.</p>
+
+                    <ul class="resume-nav">
+                        <li>
+                            <a href="#experience" class="active">
+                                <span class="nav-indicator"></span>
+                                <span class="nav-text">Experience</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#education">
+                                <span class="nav-indicator"></span>
+                                <span class="nav-text">Education</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#achievements">
+                                <span class="nav-indicator"></span>
+                                <span class="nav-text">Achievements</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#skills">
+                                <span class="nav-indicator"></span>
+                                <span class="nav-text">Skills</span>
+                            </a>
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- Right Content Area -->
+                <div class="resume-content">
+
+                    <!-- EXPERIENCE -->
+                    <section id="experience" class="resume-section">
+                        <h3>Experience</h3>
+                        <div class="resume-list">
+                            <div class="resume-item">
+                                <header class="resume-date">Jul 2025 — Present</header>
+                                <div class="resume-body">
+                                    <h4>Econometrician</h4>
+                                    <span class="resume-org">Goods and Services Tax Network (GSTN)</span>
+
+                                    <p class="resume-desc" style="margin-top: 1rem; color: #fff;"><strong>Causal Impact
+                                            of GST Rate Rationalisation (2025)</strong></p>
+                                    <ul
+                                        style="color: var(--text-secondary); margin-left: 1.5rem; margin-top: 0.5rem; font-size: 0.95rem;">
+                                        <li>Built an HSN-level difference-in-differences (DiD) framework comparing
+                                            Sep-2025 vs Sep-2024 within-month windows to estimate the causal impact of
+                                            the 22-Sep-2025 GST rate reform on consumption.</li>
+                                        <li>Identified a statistically significant positive treatment effect for
+                                            rate-changed goods (p &lt; 0.05), isolating reform-driven demand from
+                                            seasonal and macro trends.</li>
+                                        <li>Produced HSN-wise and value-weighted impact decompositions to identify
+                                            sectoral drivers of aggregate consumption response.</li>
+                                    </ul>
+
+                                    <p class="resume-desc" style="margin-top: 1rem; color: #fff;"><strong>Input–Output &
+                                            Production Structure Modeling using GST Microdata</strong></p>
+                                    <ul
+                                        style="color: var(--text-secondary); margin-left: 1.5rem; margin-top: 0.5rem; font-size: 0.95rem;">
+                                        <li>Identified core production inputs for each HSN using co-occurrence support +
+                                            average input share thresholds on millions of GST transactions.</li>
+                                        <li>Designed multi-tier filters (≥2–3% for core inputs, ≥0.01% for minority
+                                            inputs) to capture both dominant and niche but economically essential
+                                            inputs.</li>
+                                        <li>Applied 70% / 90% dominance rules to remove reseller noise and isolate true
+                                            production relationships.</li>
+                                    </ul>
+
+                                    <p class="resume-desc" style="margin-top: 1rem; color: #fff;"><strong>GST-Based
+                                            Input–Output Table & Tax Sensitivity Modeling</strong></p>
+                                    <ul
+                                        style="color: var(--text-secondary); margin-left: 1.5rem; margin-top: 0.5rem; font-size: 0.95rem;">
+                                        <li>Constructed a product-level Input–Output table by reconciling B2B, B2C and
+                                            export flows using e-invoice and GSTR-1 HSN-rate microdata.</li>
+                                        <li>Estimated domestic output, imports and value-added with micro-consistent
+                                            corrections for reporting mismatches and export overrides.</li>
+                                        <li>Developed a mathematical GST rate-sensitivity model capturing direct price
+                                            effects, input-cost pass-through, and second- and higher-round
+                                            inter-industry propagation of tax shocks.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="resume-item">
+                                <header class="resume-date">Jul — Aug 2024</header>
+                                <div class="resume-body">
+                                    <h4>Summer Intern</h4>
+                                    <span class="resume-org">KPMG India</span>
+                                    <p class="resume-desc">
+                                        Developed a state-of-the-art Load Forecasting methodology for CEA Rajasthan. Led
+                                        the comparative analysis and implementation of various predictive models
+                                        spanning traditional statistical approaches to modern machine learning.
+                                    </p>
+                                    <ul class="tech-tags">
+                                        <li>ARFIMA</li>
+                                        <li>SARIMA</li>
+                                        <li>Random Forest</li>
+                                        <li>ANN</li>
+                                        <li>Python</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- EDUCATION -->
+                    <section id="education" class="resume-section">
+                        <h3>Education</h3>
+                        <div class="resume-list">
+                            <div class="resume-item">
+                                <header class="resume-date">2023 — 2025</header>
+                                <div class="resume-body">
+                                    <h4>MSc Economics</h4>
+                                    <span class="resume-org">Indian Institute of Technology, Kanpur</span>
+                                    <p class="resume-desc">
+                                        Graduated as Gold Medallist. CPI: 9.6/10. Academic Excellence Award recipient.
+                                        Immersed in quantitative methodologies and advanced econometric modeling.
+                                    </p>
+                                    <ul class="tech-tags">
+                                        <li>Econometrics</li>
+                                        <li>Game Theory</li>
+                                        <li>Time Series</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="resume-item">
+                                <header class="resume-date">2019 — 2022</header>
+                                <div class="resume-body">
+                                    <h4>BSc Economics</h4>
+                                    <span class="resume-org">St. Xavier’s College (Autonomous), Kolkata</span>
+                                    <p class="resume-desc">
+                                        CGPA: 8.14/10. Developed a strong foundational understanding of micro and
+                                        macroeconomic principles and statistical analysis.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ACHIEVEMENTS -->
+                    <section id="achievements" class="resume-section">
+                        <h3>Achievements</h3>
+                        <div class="resume-list">
+                            <div class="resume-item">
+                                <header class="resume-date">2023</header>
+                                <div class="resume-body">
+                                    <h4>Graduate Aptitude Test in Engineering (GATE)</h4>
+                                    <span class="resume-org">Economics</span>
+                                    <p class="resume-desc">Secured <strong>All India Rank 24</strong> in a highly
+                                        competitive national examination.</p>
+                                </div>
+                            </div>
+                            <div class="resume-item">
+                                <header class="resume-date">2023</header>
+                                <div class="resume-body">
+                                    <h4>Joint Admission Test for Masters (JAM)</h4>
+                                    <span class="resume-org">Economics</span>
+                                    <p class="resume-desc">Secured <strong>All India Rank 22</strong> nationwide.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SKILLS -->
+                    <section id="skills" class="resume-section">
+                        <h3>Skills</h3>
+                        <div class="skills-grid">
+                            <div class="skills-card">
+                                <h4><i data-lucide="terminal"
+                                        style="width: 18px; margin-right: 8px; vertical-align: text-bottom;"></i>
+                                    Software & Languages</h4>
+                                <ul class="tech-tags" style="margin-top: 0.5rem;">
+                                    <li>Python</li>
+                                    <li>PySpark</li>
+                                    <li>TensorFlow</li>
+                                    <li>Scikit-learn</li>
+                                    <li>Pandas</li>
+                                    <li>SQL</li>
+                                    <li>R (Tidyverse)</li>
+                                </ul>
+                            </div>
+                            <div class="skills-card">
+                                <h4><i data-lucide="book-open"
+                                        style="width: 18px; margin-right: 8px; vertical-align: text-bottom;"></i>
+                                    Advanced Coursework</h4>
+                                <ul class="tech-tags" style="margin-top: 0.5rem;">
+                                    <li>Financial Econometrics</li>
+                                    <li>Game Theory</li>
+                                    <li>Applied Probability</li>
+                                    <li>Computational Economics</li>
+                                    <li>Time Series Analysis</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Spacer -->
+                    <div class="no-print" style="height: 30vh;"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+        lucide.createIcons();
+
+        // Scrollspy Logic
+        document.addEventListener("DOMContentLoaded", () => {
+            const sections = document.querySelectorAll(".resume-content section");
+            const navLinks = document.querySelectorAll(".resume-nav a");
+
+            const observerOptions = {
+                root: null,
+                rootMargin: "-20% 0px -70% 0px",
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute("id");
+
+                        navLinks.forEach(link => link.classList.remove("active"));
+
+                        const activeLink = document.querySelector(`.resume-nav a[href="#${id}"]`);
+                        if (activeLink) {
+                            activeLink.classList.add("active");
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(sec => observer.observe(sec));
+
+            // Smooth scroll click
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+
+                    if (targetSection) {
+                        const yOffset = -90;
+                        const y = targetSection.getBoundingClientRect().top + window.pageYOffset + yOffset;
+
+                        window.scrollTo({ top: y, behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
